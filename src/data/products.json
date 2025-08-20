@@ -44,7 +44,7 @@
     "promotionalPrice": 159.90,
     "isPromotion": true,
     "discountPercentage": 16,
-    "image": "/brake-pad.jpg",
+  "image": "/pastilhafreio.webp",
     "rating": 4.9,
     "inStock": true,
     "isFeatured": true,
@@ -60,7 +60,7 @@
     "description": "Amortecedor dianteiro hidráulico Monroe com tecnologia Gas-Magnum para maior conforto e estabilidade.",
     "category": "Suspensão",
     "price": 349.90,
-    "image": "/shock-absorber.jpg",
+  "image": "/dianteiroamortecedor.webp",
     "rating": 4.7,
     "inStock": true,
     "specs": {

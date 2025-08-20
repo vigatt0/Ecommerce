@@ -241,20 +241,20 @@
             :key="testimonial.id"
             class="bg-white p-6 rounded-lg shadow-md"
           >
-            <div class="flex items-center mb-4">
+            <div class="flex justify-center mb-4">
               <div class="flex text-yellow-400">
                 <StarIcon v-for="n in 5" :key="n" class="h-5 w-5 fill-current" />
               </div>
             </div>
-            <p class="text-gray-600 mb-4">{{ testimonial.comment }}</p>
-            <div class="flex items-center">
+            <p class="text-gray-600 mb-6">{{ testimonial.comment }}</p>
+            <div class="flex flex-col items-center">
               <img 
-                :src="testimonial.avatar" 
+                :src="testimonial.avatar || '/default-avatar.svg'" 
                 :alt="testimonial.name"
-                class="h-10 w-10 rounded-full mr-3"
-                @error="$event.target.src = '/default-avatar.jpg'"
+                class="w-16 h-16 rounded-full object-cover border-2 border-primary-400 shadow-md mb-2"
+                @error="$event.target.src = '/default-avatar.svg'"
               />
-              <div>
+              <div class="text-center">
                 <h4 class="font-semibold">{{ testimonial.name }}</h4>
                 <p class="text-sm text-gray-500">{{ testimonial.role }}</p>
               </div>
@@ -279,19 +279,18 @@
             <input
               v-model="email"
               type="email"
-              placeholder="Seu e-mail"
+              placeholder="Seu melhor e-mail"
               required
-              class="flex-1 px-4 py-3 rounded-l-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-300"
-            />
-            <BaseButton
-              type="submit"
-              variant="secondary"
-              size="lg"
-              :loading="subscribing"
-              class="rounded-l-none"
+              class="flex-grow px-4 py-3 rounded-l-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-400"
             >
-              Inscrever
-            </BaseButton>
+            <button
+              type="submit"
+              class="bg-secondary-800 px-6 py-3 rounded-r-lg font-medium hover:bg-secondary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary-600"
+              :class="{ 'opacity-75 cursor-not-allowed': subscribing }"
+              :disabled="subscribing"
+            >
+              {{ subscribing ? 'Inscrevendo...' : 'Inscrever' }}
+            </button>
           </div>
         </form>
       </div>
@@ -302,26 +301,25 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { useLoading } from '@/composables/useLoading.js'
-import { useNotification } from '@/composables/useNotification.js'
-import { productService } from '../services'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import ProductCard from '@/components/ui/ProductCard.vue'
-import {
-  TruckIcon,
+import { useLoading } from '@/composables/useLoading'
+import { useNotification } from '@/composables/useNotification'
+import { 
+  WrenchScrewdriverIcon, 
   ShieldCheckIcon,
   UserGroupIcon,
   ClockIcon,
-  CheckCircleIcon,
+  TruckIcon,
   StarIcon,
   CogIcon,
-  WrenchScrewdriverIcon,
   BoltIcon,
+  CheckCircleIcon,
   SparklesIcon
 } from '@heroicons/vue/24/outline'
 
 const router = useRouter()
-const { isLoading, withLoading } = useLoading()
+const { isLoading } = useLoading()
 const { showSuccess, showError } = useNotification()
 
 const featuredProducts = ref([])
@@ -347,34 +345,36 @@ const testimonials = ref([
     name: 'Carlos Silva',
     role: 'Proprietário de Frota',
     comment: 'Excelente atendimento e produtos de qualidade. Já sou cliente há mais de 10 anos e sempre fui muito bem atendido.',
-    avatar: '/avatar1.jpg'
+    avatar: '/avatar1.svg'
   },
   {
     id: 2,
     name: 'Maria Santos',
     role: 'Motorista Particular',
     comment: 'Preços justos e entrega rápida. A equipe é muito prestativa e sempre me ajuda a escolher os melhores produtos.',
-    avatar: '/avatar2.jpg'
+    avatar: '/avatar2.svg'
   },
   {
     id: 3,
     name: 'João Oliveira',
     role: 'Mecânico',
     comment: 'Trabalho com a LubriBand há anos. Produtos confiáveis e suporte técnico excepcional para minha oficina.',
-    avatar: '/avatar3.jpg'
+    avatar: '/avatar3.svg'
   }
 ])
 
-const loadFeaturedProducts = async () => {
-  await withLoading(async () => {
-    try {
-      // Try to load from API first, fallback to mock data
-      const response = await fetch('/src/data/products.json')
-      const allProducts = await response.json()
-      // Get first 4 products as featured
-      featuredProducts.value = allProducts.slice(0, 4)
-    } catch (error) {
-      // Fallback to enhanced mock data
+const loadFeaturedProducts = () => {
+  isLoading.value = true;
+  
+  // Use dynamic import for products data
+  import('@/data/products.json')
+    .then(module => {
+      console.log("Loaded products successfully");
+      featuredProducts.value = module.default.slice(0, 4);
+    })
+    .catch(error => {
+      console.error("Error loading products:", error);
+      // Fallback to mock data if needed
       featuredProducts.value = [
         {
           id: 1,
@@ -410,7 +410,7 @@ const loadFeaturedProducts = async () => {
           promotionalPrice: 159.90,
           isPromotion: true,
           discountPercentage: 16,
-          image: '/brake-pad.jpg',
+          image: '/pastilhafreio.webp',
           rating: 4.9,
           inStock: true,
           isFeatured: true
@@ -421,13 +421,15 @@ const loadFeaturedProducts = async () => {
           description: 'Amortecedor dianteiro hidráulico Monroe Gas-Magnum',
           category: 'Suspensão',
           price: 349.90,
-          image: '/shock-absorber.jpg',
+          image: '/dianteiroamortecedor.webp',
           rating: 4.7,
           inStock: true
         }
-      ]
-    }
-  })
+      ];
+    })
+    .finally(() => {
+      isLoading.value = false;
+    });
 }
 
 const scrollToProducts = () => {
@@ -450,6 +452,8 @@ const subscribeNewsletter = async () => {
 }
 
 onMounted(() => {
-  loadFeaturedProducts()
+  if (!featuredProducts.value.length) {
+    loadFeaturedProducts()
+  }
 })
 </script>

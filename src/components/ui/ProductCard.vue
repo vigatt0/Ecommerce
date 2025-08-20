@@ -138,7 +138,7 @@ function formatPrice(price: number) {
 }
 
 function handleImageError(event: Event) {
-  (event.target as HTMLImageElement).src = '/placeholder-product.jpg'
+  (event.target as HTMLImageElement).src = '/placeholder-product.svg'
 }
 
 async function addToCart() {
