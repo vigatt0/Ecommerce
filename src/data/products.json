@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "name": "Óleo Diesel Shell Rimula R6 LM 10W-30",
+    "description": "Óleo lubrificante sintético de alta performance para motores a diesel com tecnologia Low-SAPS, proporcionando proteção prolongada e economia de combustível.",
+    "category": "Óleos e Lubrificantes",
+    "price": 299.90,
+    "promotionalPrice": 239.90,
+    "isPromotion": true,
+    "discountPercentage": 20,
+    "image": "/oleo1.jpg",
+    "rating": 4.9,
+    "inStock": true,
+    "isFeatured": true,
+    "specs": {
+      "viscosity": "10W-30",
+      "type": "Sintético",
+      "application": "Motores Diesel",
+      "volume": "20L"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Filtro de Ar Mann-Filter C 25 860",
+    "description": "Filtro de ar de alta eficiência para caminhões e ônibus, garantindo máxima proteção do motor contra impurezas.",
+    "category": "Filtros",
+    "price": 149.90,
+    "image": "/filtro1.jpg",
+    "rating": 4.8,
+    "inStock": true,
+    "isNew": true,
+    "specs": {
+      "type": "Ar",
+      "brand": "Mann-Filter",
+      "application": "Caminhões/Ônibus"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Pastilha de Freio Fras-le PD/1354",
+    "description": "Pastilha de freio cerâmica premium com baixo ruído e alta durabilidade para veículos comerciais.",
+    "category": "Freios",
+    "price": 189.90,
+    "promotionalPrice": 159.90,
+    "isPromotion": true,
+    "discountPercentage": 16,
+    "image": "/brake-pad.jpg",
+    "rating": 4.9,
+    "inStock": true,
+    "isFeatured": true,
+    "specs": {
+      "material": "Cerâmica",
+      "brand": "Fras-le",
+      "durability": "Alta"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Amortecedor Dianteiro Monroe G8045",
+    "description": "Amortecedor dianteiro hidráulico Monroe com tecnologia Gas-Magnum para maior conforto e estabilidade.",
+    "category": "Suspensão",
+    "price": 349.90,
+    "image": "/shock-absorber.jpg",
+    "rating": 4.7,
+    "inStock": true,
+    "specs": {
+      "type": "Hidráulico",
+      "technology": "Gas-Magnum",
+      "position": "Dianteiro"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Óleo Motor Castrol GTX 20W-50",
+    "description": "Óleo mineral premium para motores a gasolina e álcool com aditivos anti-desgaste e proteção contra depósitos.",
+    "category": "Óleos e Lubrificantes", 
+    "price": 89.90,
+    "image": "/oleo2.jpg",
+    "rating": 4.6,
+    "inStock": true,
+    "specs": {
+      "viscosity": "20W-50",
+      "type": "Mineral",
+      "application": "Gasolina/Álcool",
+      "volume": "4L"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Filtro de Combustível Tecfil PSC358",
+    "description": "Filtro separador de água/combustível de alta eficiência para motores diesel, removendo 95% das impurezas.",
+    "category": "Filtros",
+    "price": 129.90,
+    "promotionalPrice": 99.90,
+    "isPromotion": true,
+    "discountPercentage": 23,
+    "image": "/fuel-filter.jpg",
+    "rating": 4.8,
+    "inStock": true,
+    "specs": {
+      "type": "Combustível",
+      "efficiency": "95%",
+      "application": "Diesel"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Disco de Freio Ventilado Fremax BD5423",
+    "description": "Disco de freio ventilado de ferro fundido com tratamento térmico especial para maior dissipação de calor.",
+    "category": "Freios",
+    "price": 259.90,
+    "image": "/brake-disc.jpg",
+    "rating": 4.7,
+    "inStock": true,
+    "isNew": true,
+    "specs": {
+      "type": "Ventilado",
+      "material": "Ferro Fundido",
+      "treatment": "Térmico"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Mola Helicoidal Traseira Fabrini",
+    "description": "Mola helicoidal traseira de aço especial temperado, oferecendo excelente elasticidade e resistência.",
+    "category": "Suspensão",
+    "price": 199.90,
+    "image": "/spring.jpg",
+    "rating": 4.5,
+    "inStock": true,
+    "specs": {
+      "material": "Aço Temperado",
+      "position": "Traseira",
+      "type": "Helicoidal"
+    }
+  }
+]
