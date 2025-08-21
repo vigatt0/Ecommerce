@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "npx vite build",
-    "build:vercel": "npx vite build",
-    "preview": "vite preview"
+  "dev": "vite",
+  "build": "npx vite build",
+  "build:vercel": "npx vite build",
+  "preview": "vite preview",
+  "postinstall": "chmod +x node_modules/.bin/vite || true"
   },
   "engines": {
     "node": ">=18.0.0",
